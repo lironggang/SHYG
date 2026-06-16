@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-dark: #081628;
+  --color-mid: #0e2240;
+  --color-navy: #153460;
+  --color-blue: #2575f0;
+  --color-cyan: #2ec4e8;
+  --color-light: #edf4ff;
+  --color-muted: #7a9ac4;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-dark);
+  color: var(--color-light);
+  font-family: 'Inter', 'Noto Sans SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-brand-blue text-white font-semibold rounded-lg hover:bg-brand-cyan transition-all duration-300;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border border-brand-blue text-brand-blue font-semibold rounded-lg hover:bg-brand-blue hover:text-white transition-all duration-300;
+  }
+
+  .card-glass {
+    @apply bg-brand-navy border border-white/10 rounded-xl hover:border-brand-blue/40 transition-all duration-300;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-brand-light;
+  }
+
+  .section-subtitle {
+    @apply text-brand-muted text-lg mt-3;
+  }
+
+  .tag-blue {
+    @apply inline-block text-xs font-semibold px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue border border-brand-blue/30;
+  }
+
+  .divider-blue {
+    @apply w-16 h-1 bg-brand-blue rounded-full mt-4;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blue);
+}
+
+/* Subtle grid background — very faint electric blue lines */
+.bg-grid {
+  background-color: var(--color-dark);
+  background-image:
+    linear-gradient(rgba(37, 117, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 117, 240, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Page transition */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
